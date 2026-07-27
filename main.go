@@ -11,6 +11,7 @@ func main() {
 
 	cfg := &config{
 		pokeapiClient: pokeClient,
+		Pokedex:       make(map[string]pokeapi.Pokemon),
 	}
 	startRepl(cfg)
 }
