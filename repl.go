@@ -28,14 +28,14 @@ func startRepl(cfg *config) {
 		}
 
 		commandName := words[0]
-		stringParam := ""
+		args := []string{}
 		if len(words) > 1 {
-			stringParam = words[1]
+			args = words[1:]
 		}
 		command, exists := getCommands()[commandName]
 
 		if exists {
-			err := command.callback(cfg, stringParam)
+			err := command.callback(cfg, args...)
 			if err != nil {
 				fmt.Println(err)
 			}
@@ -56,7 +56,7 @@ func cleanInput(text string) []string {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(*config, string) error
+	callback    func(*config, ...string) error
 }
 
 func getCommands() map[string]cliCommand {
@@ -77,8 +77,8 @@ func getCommands() map[string]cliCommand {
 			callback:    commandMapb,
 		},
 		"explore": {
-			name:        "explore",
-			description: "Lists all of the pokemon on the area",
+			name:        "explore <location_name>",
+			description: "Explore a location",
 			callback:    commandExplore,
 		},
 		"exit": {
